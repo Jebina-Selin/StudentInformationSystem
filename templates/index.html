@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flask Student Application</title>
+</head>
+
+<body>
+
+    <div>
+
+        <h1>Welcome to Student Management System</h1>
+
+        <!-- Add Student Form -->
+
+        <form action="/addStudent" method="POST">
+
+            <label>Name</label>
+            <input type="text" name="name">
+
+            <br><br>
+
+            <label>Regno</label>
+            <input type="text" name="regno">
+
+            <br><br>
+
+            <label>CGPA</label>
+            <input type="text" name="cgpa">
+
+            <br><br>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <hr>
+
+        <!-- Student Table -->
+
+        <table border="1">
+
+            <tr>
+                <th>Name</th>
+                <th>Regno</th>
+                <th>CGPA</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>{{ student.name }}</td>
+
+                <td>{{ student.regno }}</td>
+
+                <td>{{ student.cgpa }}</td>
+
+                <td>
+                    <a href="/delete/{{ student.name }}">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
